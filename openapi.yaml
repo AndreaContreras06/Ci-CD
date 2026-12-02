@@ -31,22 +31,12 @@ paths:
       operationId: listTasks
       summary: Lista las tareas
       responses:
-        '200': { description: Lista de tareas }
-    post:
-      operationId: createTask
-      summary: Crea una tarea
-      requestBody:
-        required: true
-        content:
-          application/json:
-            schema:
-              type: object
-              required: [title]
-              properties:
-                title: { type: string }
-      responses:
-        '201': { description: Tarea creada }
-        '400': { description: Título no válido }
+        '200':
+          description: Lista de tareas
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/NoExiste'
   /tasks/{id}/complete:
     patch:
       operationId: completeTask
